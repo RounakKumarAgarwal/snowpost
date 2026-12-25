@@ -1,19 +1,67 @@
 # Snowpost
 
-A snow globe maker. Static files only: no build step, no server, no database.
+**Fill a snow globe, write a note and send it as a link. They shake off the frost to read it.**
 
-## Launch
-1. Open `config.js` and fill in `upi` and `upiName`, and `coffee` if you have a Buy Me a Coffee page. UPI shows a QR code; Buy Me a Coffee shows as the option for people outside India.
-2. Create a public GitHub repository, upload everything in this folder (not the folder itself), then Settings > Pages > Deploy from a branch > main > / (root).
-3. To use your own domain: Settings > Pages > Custom domain, then add the DNS records GitHub shows and tick Enforce HTTPS.
-4. In `index.html`, change `content="og.png"` to the full address (`https://yourname.app/og.png`). WhatsApp needs this to show the picture preview.
+### [Open Snowpost](https://rounakkumaragarwal.github.io/snowpost/)
 
-To try it on your computer, run `python3 -m http.server` in the folder and open http://localhost:8000. Opening index.html directly won't work.
+Free, no account, works on phones and computers.
 
-## How links work
-The whole globe, including the note, is compressed into the part of the link after `#`. Browsers don't send that part to the web server, so you never receive or store anyone's note. Anyone holding the link can read it. Links can't be edited or withdrawn after they are sent.
+[![The Snowpost editor: a glass snow globe with a tree, an auto-rickshaw, a robot and a snowman](docs/editor.jpg)](https://rounakkumaragarwal.github.io/snowpost/)
 
-Do not reorder the lists in `js/models.js` (KINDS), `SKIES`, `SNOWS`, `BASES`, `WRAPS` or `TUNES` after launch: links refer to them by position. Add new ones at the end.
+[Watch the 16-second video](https://rounakkumaragarwal.github.io/snowpost/how-it-works.mp4)
+
+## What you can do
+
+- **Fill it.** 29 things to put inside, from a Christmas tree and a cabin to an auto-rickshaw and a rubber duck, plus name signs for the tools you work with. Drag them wherever you like.
+- **Set the mood.** Choose the sky, what falls (snow, gold glitter, hearts, stars or code symbols), the base, the wrapping paper and one of nine carols on a music box.
+- **Send it.** The link opens a frosted globe. Shaking it clears the frost and shows the note.
+- **Pass it on.** Up to ten friends can each add one thing with a line of their own.
+- **Post it.** Save the globe as a picture or a short video. The private note is never in it.
+
+## Privacy
+
+There is no server and no database. The whole globe, note included, is compressed into the part of the link after `#`, which browsers do not send to the web server. Anyone who has the link can read the note, and a link can't be edited or withdrawn once it is sent.
+
+## Run it on your computer
+
+There is nothing to install or build.
+
+```bash
+git clone https://github.com/RounakKumarAgarwal/snowpost.git
+cd snowpost
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening `index.html` directly won't work, because browsers block JavaScript modules on local files.
+
+## How it's built
+
+Plain HTML, CSS and JavaScript, with [three.js](https://threejs.org) for the 3D. Every object is modelled in code and the carols are played by a small synthesiser, so there are no 3D model or sound files.
+
+| File | What it does |
+|---|---|
+| `config.js` | Settings: tip details, visitor counter, supporters |
+| `js/app.js` | Screens, editing, links and sharing |
+| `js/globe.js` | The globe, snow, lighting and camera |
+| `js/models.js` | Everything you can put inside |
+| `js/music.js` | The carols and bell sounds |
+
+### Adding to it
+
+Sent links store choices by their position in a list. Only ever add to the **end** of `KINDS`, `SKIES`, `SNOWS`, `BASES`, `WRAPS` and `TUNES`. Reordering or removing entries changes globes that people have already sent.
+
+### Using your own copy
+
+1. Put your own details in `config.js`. It currently holds the author's UPI ID, so tips would go to him.
+2. In `index.html`, change the two `rounakkumaragarwal.github.io` addresses to yours. They control the picture shown when a link is shared.
+3. Host the folder anywhere that serves static files, such as GitHub Pages.
+
+## Support
+
+If Snowpost made someone smile, the **Buy me a coffee** button on the site helps keep it going.
 
 ## Credits
-three.js (MIT, `vendor/LICENSE`), qrcode-generator by Kazuhiko Arase (MIT), Caprasimo and Hanken Grotesk (SIL Open Font License). All the tunes are public domain.
+
+Made by [Rounak Kumar Agarwal](https://github.com/RounakKumarAgarwal).
+
+Uses [three.js](https://threejs.org) (MIT), qrcode-generator by Kazuhiko Arase (MIT), and the Caprasimo and Hanken Grotesk fonts (SIL Open Font License). All the carols are in the public domain.

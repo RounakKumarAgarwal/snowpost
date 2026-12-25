@@ -113,8 +113,15 @@
   <div id="upibox"><div class="chips" id="amts" role="group" aria-label="Amount"></div><label for="amtin">Or enter your own amount</label><div class="rupee"><span aria-hidden="true">₹</span><input id="amtin" inputmode="decimal" maxlength="9" placeholder="e.g. 250" autocomplete="off" aria-describedby="amterr"></div><p class="small" id="amterr" role="status" hidden></p><div id="qr" role="img" aria-label="UPI QR code"></div><p id="upiid"></p>
   <a class="main" id="upiopen">Open a UPI app</a><button class="quiet" id="upicopy">Copy UPI ID</button></div>
   <button class="cup" id="bmc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/></svg>Pay by card on Buy Me a Coffee</button><p class="small thanks" hidden></p><button class="quiet" id="tipclose">Close</button></dialog>
-<dialog id="netbox" aria-labelledby="neth"><h2 id="neth"></h2><img id="netpic" alt="Your globe picture"><ol id="netsteps" role="status"><li id="net1"></li><li id="net2"></li></ol>
-  <div class="row wrapr"><button class="quiet" id="netsave">Save picture</button><a class="main" id="netgo" target="_blank" rel="noopener">Open</a></div><button class="quiet" id="netclose">Close</button></dialog>
+<dialog id="netbox" aria-labelledby="neth"><h2 id="neth"></h2>
+  <div id="demo" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span id="demobar"></span></div>
+    <div class="post"><span id="demobox"></span><img id="demopic" alt=""><b class="send">Post</b></div>
+    <div class="file"><i></i>snow-globe.png</div><div class="keys"><kbd id="demokey">Ctrl</kbd><kbd>V</kbd></div>
+    <svg class="cur" viewBox="0 0 24 24"><path d="M5 2l14 11-6.500 1 3.500 7-3 1.500-3.500-7L5 20z"/></svg></div>
+  <img id="netpic" alt="Your globe picture" hidden>
+  <ol id="netsteps" role="status"><li id="net1"></li><li id="net2"></li></ol><p id="netopen" class="tellme" role="status" hidden></p>
+  <div class="row wrapr"><button class="quiet" id="netsave">Save picture</button><a class="main" id="netgo" target="_blank" rel="noopener">Open</a></div>
+  <button class="quiet" id="netcap" hidden>Copy caption</button><button class="quiet" id="netclose">Close</button></dialog>
 <dialog id="postbox" aria-labelledby="posth"><h2 id="posth">Filming your globe</h2><p id="postp" role="status"></p>
   <canvas id="film" aria-label="Your globe being filmed"></canvas><video id="clip" controls loop playsinline hidden></video>
   <div id="postacts" hidden><button class="main" id="sharevid">Share to an app</button><div class="row"><button class="quiet" id="savevid">Save video</button><button class="quiet" id="savepic">Save picture</button></div>

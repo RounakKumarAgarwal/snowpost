@@ -92,3 +92,24 @@ header{padding-top:30px}[data-wrap=frost] #lights svg{stroke:#2c5d4a}
 @media(prefers-reduced-motion:reduce){#lights i{animation:none}}
 
 #netpic{display:block;height:min(42dvh,380px);justify-self:center;border-radius:8px;box-shadow:0 10px 26px #0006}#netsteps{margin:0;padding-left:22px;display:grid;gap:6px;font-size:17px}#netbox .row>*{flex:1 1 140px}
+
+/* sharing demo: one 7 second loop acted out with the person's own picture */
+#netbox{width:min(480px,92vw)}#netbox.beside{margin-left:max(16px,4vw)}#netbox .row>*{flex:1 1 140px}
+#demo{position:relative;height:290px;border-radius:12px;background:#f4f5f8;color:#20242e;overflow:hidden;box-shadow:0 10px 26px #0006}
+#demo .bar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;background:#dfe2ea;font-size:14px;font-weight:600}#demo .bar i{width:9px;height:9px;border-radius:50%;background:#aeb4c2}#demo .bar span{margin-left:8px}
+#demo .post{position:absolute;inset:52px 60px 18px;border-radius:12px;background:#fff;box-shadow:0 2px 12px #0002;padding:14px 16px;font-size:16px;color:#6a7080}
+#demopic{position:absolute;left:16px;top:42px;height:150px;border-radius:6px;box-shadow:0 4px 12px #0003}
+#demo .send{position:absolute;right:14px;bottom:14px;background:#a5142b;color:#fff;border-radius:18px;padding:6px 18px;font-size:14px}
+#demo .keys{position:absolute;left:50%;top:128px;display:flex;gap:8px;transform:translateX(-50%)}#demo kbd{font:700 20px 'Hanken Grotesk',sans-serif;background:#20242e;color:#fff;border-radius:8px;padding:9px 16px;box-shadow:0 5px 0 #0b0d12}
+#demo .file{position:absolute;left:50%;top:118px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#20242e;color:#fff;border-radius:10px;padding:12px 18px;font-size:15px;font-weight:600;white-space:nowrap}#demo .file i{width:22px;height:26px;border-radius:4px;background:#c41e3a;box-shadow:inset 0 -9px #f4f9ff}
+#demo .cur{position:absolute;left:0;top:0;width:30px;height:30px;fill:#111;stroke:#fff;stroke-width:1.5}
+#demo.paste .file,#demo.pickfile .keys{display:none}
+#demo.pickfile #demopic{top:56px;height:140px}#demo.pickfile #demobox{display:inline-block;background:#a5142b;color:#fff;font-weight:700;border-radius:8px;padding:5px 14px}
+#demo .cur{animation:d-cur 7s infinite}#demo.pickfile .cur{animation-name:d-cur2}#demo .keys,#demo .file{animation:d-mid 7s infinite}#demo kbd{animation:d-key 7s infinite}#demopic{animation:d-pic 7s infinite}#demo .send{animation:d-send 7s infinite}
+@keyframes d-cur{0%{transform:translate(380px,240px)}18%,22%{transform:translate(150px,72px)}20%{transform:translate(150px,72px) scale(.78)}60%{transform:translate(150px,72px)}76%,80%,100%{transform:translate(350px,240px)}78%{transform:translate(350px,240px) scale(.78)}}
+@keyframes d-cur2{0%{transform:translate(380px,240px)}16%,20%{transform:translate(110px,78px)}18%{transform:translate(110px,78px) scale(.78)}36%,42%{transform:translate(240px,142px)}39%{transform:translate(240px,142px) scale(.78)}60%{transform:translate(240px,142px)}76%,80%,100%{transform:translate(350px,240px)}78%{transform:translate(350px,240px) scale(.78)}}
+@keyframes d-mid{0%,24%{opacity:0;transform:translateX(-50%) translateY(10px)}28%,42%{opacity:1;transform:translateX(-50%)}47%,100%{opacity:0;transform:translateX(-50%)}}
+@keyframes d-key{0%,35%{translate:0 0;box-shadow:0 5px 0 #0b0d12}38%,41%{translate:0 4px;box-shadow:0 1px 0 #0b0d12}44%,100%{translate:0 0}}
+@keyframes d-pic{0%,44%{opacity:0;transform:scale(.8)}50%{opacity:1;transform:scale(1.04)}53%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes d-send{0%,76%{transform:none}78%{transform:scale(.9)}80%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#demo .cur,#demo .keys,#demo .file{display:none}#demo *{animation:none!important}}

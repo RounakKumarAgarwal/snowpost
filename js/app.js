@@ -61,15 +61,28 @@ let shot=null;
 async function sharePic(k,text,url,link=''){if(!shot)return;const n=$('sharenote'),tell=t=>{n.textContent=t;n.hidden=false;n.scrollIntoView({block:'nearest'});say(t)};track('globe-shared');
   if(!preview&&matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[shot]})){if(link)navigator.clipboard?.writeText(link).catch(()=>{});try{await navigator.share({files:[shot],text});if(link)tell('If the link is missing from your message, paste it. It is already copied.')}catch(e){if(e.name!=='AbortError'){await keep(shot,'snow-globe.png','Picture saved');tell('Picture saved. Add it to your post.')}}return}
   openNet(url,k)}
-// computers: sites can't be handed a picture, so show it, copy it and say exactly where it goes
-const NETS={instagram:['Instagram',0,'click Create (the plus sign) and choose the saved picture'],x:['X',1,'click in the post and'],linkedin:['LinkedIn',1,'click in the post and'],facebook:['Facebook',1,"click \"What's on your mind?\" and"],telegram:['Telegram',1,'choose a chat, click in the message box and'],reddit:['Reddit',0,'choose a community and upload the saved picture'],whatsapp:['WhatsApp',1,'choose a chat, click in the message box and']};
-let netUrl='';
+// computers: sites can't be handed a picture, so show it, copy it and act out where it goes
+// name, can the picture be pasted, what its post box says, what to do there
+const NETS={
+instagram:['Instagram',0,'Create','On the bar at the left, click Create, then Select from computer, and choose snow-globe.png.'],
+x:['X',1,"What's happening?",'Click in the post box and press KEY.'],
+linkedin:['LinkedIn',1,'Start a post','Click Start a post, then press KEY.'],
+facebook:['Facebook',1,"What's on your mind?","Click What's on your mind, then press KEY."],
+telegram:['Telegram',1,'Message','Choose a chat, click in the message box and press KEY.'],
+reddit:['Reddit',0,'Upload','Choose a community, click Upload and choose snow-globe.png.'],
+whatsapp:['WhatsApp',1,'Type a message','Choose a chat, click in the message box and press KEY.']};
+const MAC=/Mac/.test(navigator.platform);
 async function copyShot(){try{await navigator.clipboard.write([new ClipboardItem({'image/png':shot})]);return true}catch{return false}}
-async function openNet(url,k){const[n,paste,how]=NETS[k],key=/Mac/.test(navigator.platform)?'Cmd+V':'Ctrl+V',touch=matchMedia('(pointer:coarse)').matches;$('netpic').src=$('shot').src;$('neth').textContent=`Share on ${n}`;$('netgo').href=url;$('netgo').textContent=`Open ${n}`;$('netbox').showModal();
+function demo(k,paste){const[n,,label]=NETS[k];$('demo').className=paste?'paste':'pickfile';$('demobar').textContent=n;$('demobox').textContent=label;$('demokey').textContent=MAC?'Cmd':'Ctrl';$('demopic').src=$('shot').src}
+async function openNet(url,k){const[n,canPaste,,how]=NETS[k],touch=matchMedia('(pointer:coarse)').matches,box=$('netbox');$('netpic').src=$('shot').src;$('neth').textContent=`Share on ${n}`;$('netgo').href=url;$('netgo').textContent=`Open ${n}`;box.classList.remove('beside');$('netopen').hidden=true;
+  $('demo').hidden=touch;$('netpic').hidden=!touch;$('netcap').hidden=!['instagram','facebook'].includes(k);$('netcap').textContent=canPaste?'Copy caption (after pasting the picture)':'Copy caption';box.showModal();
   const step=(a,b)=>{$('net1').textContent=a;$('net2').textContent=b},first=saved=>{$('netsave').classList.toggle('main',!saved);$('netsave').classList.toggle('quiet',saved);$('netgo').classList.toggle('main',saved);$('netgo').classList.toggle('quiet',!saved)};
-  const viaFile=()=>{step(touch?'Save the picture, or press and hold it above.':'Save the picture with the button below.',paste?`Open ${n} and add the saved picture to your post.`:`Open ${n}, ${how}.`);first(false)};
+  const viaFile=()=>{demo(k,false);step(touch?'Save the picture, or press and hold it above.':'Save the picture. It goes to your Downloads.',canPaste?`Open ${n}, start a post and add snow-globe.png from your Downloads.`:how);first(false)};
   $('netsave').onclick=async()=>{await keep(shot,'snow-globe.png','Picture saved');first(true)};
-  if(!paste||touch)return viaFile();step('Copying your picture.','');if(await copyShot()){step('Your picture is copied.',`Open ${n}, ${how} press ${key}. The picture appears in your post.`);first(true)}else viaFile()}
+  $('netcap').onclick=async()=>{try{await navigator.clipboard.writeText(caption());$('netcap').textContent='Caption copied'}catch{$('netcap').textContent="Couldn't copy"}};
+  // a window beside this one keeps the steps in view; if it is blocked, the link opens a tab as usual
+  $('netgo').onclick=e=>{if(preview||touch||innerWidth<1000)return;const w=Math.min(760,Math.round(screen.availWidth*.5)),h=screen.availHeight-40,p=window.open(url,'snowshare',`popup,width=${w},height=${h},left=${(screen.availLeft||0)+screen.availWidth-w},top=${screen.availTop||0}`);if(p){e.preventDefault();try{p.opener=null}catch{}p.focus();box.classList.add('beside');$('netopen').textContent=`${n} is open on the right. Follow step 2 there.`;$('netopen').hidden=false}};
+  if(!canPaste||touch)return viaFile();demo(k,true);step('Copying your picture.','');if(await copyShot()){step('Your picture is copied.',how.replace('KEY',MAC?'Cmd+V':'Ctrl+V'));first(true)}else viaFile()}
 function toNet(k){const e=encodeURIComponent,t=caption(),u=site?`https://${site}`:base();sharePic(k,t,{instagram:'https://www.instagram.com/',x:`https://x.com/intent/post?text=${e(t)}`,linkedin:`https://www.linkedin.com/feed/?shareActive=true&text=${e(t)}`,facebook:'https://www.facebook.com/',telegram:`https://t.me/share/url?url=${e(u)}&text=${e(t)}`,reddit:`https://www.reddit.com/submit?type=IMAGE&title=${e(t)}`}[k])}
 async function toSend(passed){const link=base()+'#'+await encode(g);$('url').value=link;const who=g.to&&!passed?` for ${g.to}`:'';const text=passed?`I added something to this snow globe. Shake it to see:`:`I made a snow globe${who}. Shake it to read what's inside:`;
   const full=text+' '+link;$('wa').onclick=()=>sharePic('whatsapp',full,'https://wa.me/?text='+encodeURIComponent(full),link);$('share').hidden=!navigator.share||preview;$('share').onclick=()=>navigator.share({text,url:link}).catch(()=>{});$('sharenote').hidden=true;
