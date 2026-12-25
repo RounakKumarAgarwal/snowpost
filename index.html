@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snowpost: a snow globe you send by link</title>
+<meta name="claude:search" content="Snowpost is a Christmas snow globe maker. Fill a 3D glass globe with trees, cabins, snowmen and an auto-rickshaw, choose the snow, base and tune, write a note and send it as a link. The other person shakes off the frost to read it, adds something and passes it on. A 3D holiday card or greeting maker on wrapping-paper red.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fill a snow globe, write a note and send it as a link. They shake it to read it.">
+<meta property="og:title" content="Someone sent you a snow globe">
+<meta property="og:description" content="Shake it to clear the frost and read what's inside.">
+<meta property="og:type" content="website">
+<!-- After you have a domain, put the full address here, e.g. https://yourdomain.app/og.png -->
+<meta property="og:image" content="https://rounakkumaragarwal.github.io/snowpost/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://rounakkumaragarwal.github.io/snowpost/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a5142b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body data-view="home" data-wrap="cranberry">
+<div id="paper" aria-hidden="true"></div><div id="shine" aria-hidden="true"></div>
+<canvas id="c" aria-label="Snow globe. Drag to turn it."></canvas>
+
+<div id="lights" aria-hidden="true"></div>
+<header>
+  <button id="logo" class="plain">Snowpost</button>
+  <div class="row"><button id="sound" class="pill" aria-pressed="false">Play music</button><button class="pill cup coffee" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/></svg><span class="cl"><span class="lg">Buy me a </span>coffee</span></button></div>
+</header>
+
+<nav id="nav" aria-label="Steps"><button class="pill" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="pill" id="restart">Start over</button></nav>
+
+<section id="home">
+  <h1>Fill a snow globe and send it by link</h1>
+  <p>Pick what goes inside and write a note. They shake off the frost to read it.</p>
+  <div class="row wrapr"><button class="main" id="start">Make a snow globe</button><button class="pill" id="how"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>Watch how it works</button></div>
+  <div id="starts"><h2>Or start from one of these</h2><div class="strip" id="strip"></div></div>
+  <p class="small">Free, no account. We never store your note.</p>
+</section>
+
+<div id="tools" role="toolbar" aria-label="Selected item" hidden>
+  <button data-t="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 14"/></svg></button>
+  <button data-t="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M20 5v5h-5M19.4 10A8 8 0 1 0 20 14"/></svg></button>
+  <button data-t="small" aria-label="Make smaller"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button data-t="big" aria-label="Make bigger"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  <button data-t="del" aria-label="Remove"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+</div>
+<button id="shake" class="pill">Shake it</button>
+
+<aside id="make" class="panel" aria-label="Globe maker">
+  <div class="tabs" role="tablist"><button role="tab" data-tab="fill" aria-selected="true">Fill</button><button role="tab" data-tab="tech" aria-selected="false">Tech</button><button role="tab" data-tab="look" aria-selected="false">Look</button><button role="tab" data-tab="note" aria-selected="false">Note</button></div>
+  <div class="body" data-pane="fill"><p class="hint" id="fillhint">Tap to add. Drag things around inside the globe.</p><div class="grid" id="kinds"></div></div>
+  <div class="body" data-pane="tech" hidden><p class="hint">These float in the snow. Drag them up, down or across.</p><button class="quiet" id="techset">Add all eight</button><div class="grid" id="tech"></div>
+    <h2>Name signs</h2><p class="hint" id="taghint">Tap to put up a sign for what you work with.</p><div class="chips" id="tags"></div>
+    <h2>How signs sit</h2><div class="chips" id="float"></div>
+    <label for="tagin">Something else</label><div class="addrow"><input id="tagin" maxlength="14" placeholder="e.g. Svelte" autocomplete="off"><button class="quiet" id="tagadd">Add sign</button></div></div>
+  <div class="body" data-pane="look" hidden>
+    <h2>Sky</h2><div class="chips" id="sky"></div>
+    <h2>What falls</h2><div class="chips" id="snow"></div>
+    <label for="amt">How much falls</label><input type="range" id="amt" min="0" max="3" step="1">
+    <h2>Base</h2><div class="chips" id="base"></div>
+    <h2>Wrapping paper</h2><div class="chips" id="wrap"></div>
+    <h2>Music box</h2><div class="chips" id="tune"></div>
+  </div>
+  <div class="body" data-pane="note" hidden>
+    <label for="plaque">On the plaque</label><input id="plaque" maxlength="26" autocomplete="off">
+    <div class="two"><div><label for="to">For</label><input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></div><div><label for="from">From</label><input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></div></div>
+    <label for="msg">Your note</label><textarea id="msg" maxlength="400" rows="6" placeholder="They'll read this after shaking the globe"></textarea><p class="small" id="count"></p>
+  </div>
+  <footer><button class="quiet" id="undo" disabled>Undo</button><button class="quiet" id="surprise">Surprise me</button><button class="main" id="wrapit">Wrap it up</button></footer>
+</aside>
+
+<aside id="send" class="panel" aria-label="Send your globe">
+  <div class="body">
+    <h1 id="sendh">It's ready to send</h1>
+    <figure id="shotbox"><img id="shot" alt="The picture people will see"></figure>
+    <h2>Share the picture</h2><p id="sharep">Everyone sees your globe right in the post. Your note stays private.</p>
+    <div class="nets"><button data-net="instagram">Instagram</button><button data-net="x">X</button><button data-net="linkedin">LinkedIn</button><button data-net="facebook">Facebook</button><button data-net="telegram">Telegram</button><button data-net="reddit">Reddit</button></div>
+    <p class="small tellme" id="sharenote" role="status" hidden></p>
+    <div class="row wrapr"><button class="quiet" id="photo">Save picture</button><button class="quiet" id="post">Make it a video</button></div>
+    <h2>Send the note privately</h2><p id="sendp"></p>
+    <button class="main" id="wa">Send on WhatsApp</button>
+    <div class="addrow"><input id="url" readonly aria-label="Link to your globe"><button class="quiet" id="copy">Copy link</button></div>
+    <button class="quiet" id="share" hidden>Send another way</button>
+    <p class="small" id="previewnote" hidden>You're in the preview, so this link won't open for other people yet. It will once the site is live.</p>
+    <button class="text" id="asthem">See it the way they will</button>
+    <div class="tip"><h2>Enjoying Snowpost?</h2><p>It's free to use. A coffee helps keep it online.</p><button class="cup coffee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/></svg>Buy me a coffee</button><p class="small thanks" hidden></p></div>
+  </div>
+  <footer><button class="quiet" id="edit">Back to editing</button><button class="quiet" id="fresh">Start a new one</button></footer>
+</aside>
+
+<section id="open" aria-live="polite"><h1 id="openh"></h1><p id="openp"></p><button class="main" id="reveal">Shake it</button></section>
+
+<aside id="read" class="panel" aria-label="Your note">
+  <div class="body"><p id="rto"></p><p id="rmsg"></p><p id="rfrom"></p><div id="added"></div></div>
+  <footer><button class="main" id="addmine">Add something and pass it on</button><button class="quiet" id="own">Make my own</button><button class="quiet" id="photo2">Save a picture</button></footer>
+</aside>
+
+<aside id="add" class="panel" aria-label="Add to this globe">
+  <div class="body"><h1>Add one thing</h1><p>Pick something, drag it where you like and leave a line with it.</p><div class="grid" id="kinds2"></div>
+    <h2>Or a sign for what you work with</h2><div class="chips" id="tags2"></div>
+    <label for="tagin2">Something else</label><div class="addrow"><input id="tagin2" maxlength="14" placeholder="e.g. Svelte" autocomplete="off"><button class="quiet" id="tagadd2">Add sign</button></div>
+    <label for="gname">Your name</label><input id="gname" maxlength="30" autocomplete="off">
+    <label for="gnote">Your line</label><input id="gnote" maxlength="120" autocomplete="off"></div>
+  <footer><button class="quiet" id="cancel">Back</button><button class="main" id="pass" disabled>Pass it on</button></footer>
+</aside>
+
+<dialog id="tipbox"><h2>Buy me a coffee</h2><p id="tipmsg"></p>
+  <div id="upibox"><div class="chips" id="amts" role="group" aria-label="Amount"></div><label for="amtin">Or enter your own amount</label><div class="rupee"><span aria-hidden="true">₹</span><input id="amtin" inputmode="decimal" maxlength="9" placeholder="e.g. 250" autocomplete="off" aria-describedby="amterr"></div><p class="small" id="amterr" role="status" hidden></p><div id="qr" role="img" aria-label="UPI QR code"></div><p id="upiid"></p>
+  <a class="main" id="upiopen">Open a UPI app</a><button class="quiet" id="upicopy">Copy UPI ID</button></div>
+  <button class="cup" id="bmc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.500a2.500 2.500 0 0 1 0 5H16M8.500 3v2.500M12.500 3v2.500"/></svg>Pay by card on Buy Me a Coffee</button><p class="small thanks" hidden></p><button class="quiet" id="tipclose">Close</button></dialog>
+<dialog id="netbox" aria-labelledby="neth"><h2 id="neth"></h2><img id="netpic" alt="Your globe picture"><ol id="netsteps" role="status"><li id="net1"></li><li id="net2"></li></ol>
+  <div class="row wrapr"><button class="quiet" id="netsave">Save picture</button><a class="main" id="netgo" target="_blank" rel="noopener">Open</a></div><button class="quiet" id="netclose">Close</button></dialog>
+<dialog id="postbox" aria-labelledby="posth"><h2 id="posth">Filming your globe</h2><p id="postp" role="status"></p>
+  <canvas id="film" aria-label="Your globe being filmed"></canvas><video id="clip" controls loop playsinline hidden></video>
+  <div id="postacts" hidden><button class="main" id="sharevid">Share to an app</button><div class="row"><button class="quiet" id="savevid">Save video</button><button class="quiet" id="savepic">Save picture</button></div>
+  <label for="cap">Caption</label><textarea id="cap" rows="2" maxlength="260"></textarea><button class="quiet" id="capcopy">Copy caption</button>
+  <p class="small">On a computer: save the video, open a site below, then attach it to your post.</p>
+  <div class="row wrapr"><a class="quiet" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a class="quiet" id="px" target="_blank" rel="noopener">X</a><a class="quiet" id="pli" target="_blank" rel="noopener">LinkedIn</a><a class="quiet" id="ptg" target="_blank" rel="noopener">Telegram</a><a class="quiet" id="prd" target="_blank" rel="noopener">Reddit</a></div></div>
+  <button class="quiet" id="postclose">Close</button></dialog>
+<dialog id="howbox" aria-label="How Snowpost works"><video id="howvid" src="how-it-works.mp4" poster="how-it-works.jpg" controls playsinline preload="none"></video><button class="quiet" id="howclose">Close</button></dialog>
+<div id="toast" role="status"></div>
+<noscript>Snowpost needs JavaScript to draw the globe.</noscript>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
